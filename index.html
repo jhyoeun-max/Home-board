@@ -1258,11 +1258,38 @@ body.night .footer-tip {
     }
   }
 
+  var lastAutoNight = null;
+  var manualNightOverride = null;
+
+  function applyTheme(isNight) {
+    var themeBtn = document.getElementById("themeBtn");
+    if (isNight) {
+      document.body.className = "night";
+      if (themeBtn) themeBtn.textContent = "낮 모드";
+    } else {
+      document.body.className = "";
+      if (themeBtn) themeBtn.textContent = "밤 모드";
+    }
+  }
+
+  function syncAutoTheme(hour) {
+    var shouldBeNight = (hour >= 18 || hour < 6);
+    if (lastAutoNight === null || lastAutoNight !== shouldBeNight) {
+      lastAutoNight = shouldBeNight;
+      manualNightOverride = null;
+      applyTheme(shouldBeNight);
+    } else if (manualNightOverride !== null) {
+      applyTheme(manualNightOverride);
+    }
+  }
+
   function updateClockAndStatus() {
     var now = new Date();
     var h = now.getHours();
     var m = now.getMinutes();
     var s = now.getSeconds();
+
+    syncAutoTheme(h);
 
     document.getElementById("nowTime").textContent = formatKoreanTime(h, m);
     document.getElementById("nowDate").textContent = (now.getMonth() + 1) + "월 " + now.getDate() + "일 " + WEEKDAYS[now.getDay()];
@@ -1470,22 +1497,10 @@ body.night .footer-tip {
     var themeBtn = document.getElementById("themeBtn");
     themeBtn.onclick = function() {
       var isNight = document.body.className.indexOf("night") !== -1;
-      if (isNight) {
-        document.body.className = "";
-        themeBtn.textContent = "밤 모드";
-        try { window.localStorage.setItem("hb_night", "0"); } catch (e) {}
-      } else {
-        document.body.className = "night";
-        themeBtn.textContent = "낮 모드";
-        try { window.localStorage.setItem("hb_night", "1"); } catch (e) {}
-      }
+      manualNightOverride = !isNight;
+      applyTheme(manualNightOverride);
     };
-    try {
-      if (window.localStorage.getItem("hb_night") === "1") {
-        document.body.className = "night";
-        themeBtn.textContent = "낮 모드";
-      }
-    } catch (e) {}
+    syncAutoTheme((new Date()).getHours());
 
     document.getElementById("refreshBtn").onclick = function() {
       pullFromCloud(true);
