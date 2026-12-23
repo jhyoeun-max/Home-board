@@ -1543,7 +1543,8 @@ body.night .footer-tip {
         isArrivedAuto = true;
       }
     }
-    var showTogether = (state.status === "home" || isArrivedAuto);
+    var isMorningTogether = (h < 9 && !meta.isTrip && state.status !== "home" && state.status !== "out");
+    var showTogether = (state.status === "home" || isArrivedAuto || isMorningTogether);
     var displayMeta = showTogether ? STATUS_META.home : meta;
 
     document.getElementById("statusText").textContent = displayMeta.text;
@@ -1568,7 +1569,13 @@ body.night .footer-tip {
 
     if (showTogether) {
       etaMain.textContent = "언제나 함께해";
-      etaRemain.textContent = isArrivedAuto ? "엄마가 집에 왔어요 · 오늘도 잘 지냈어요!" : "오늘도 잘 지냈어요!";
+      if (isArrivedAuto) {
+        etaRemain.textContent = "엄마가 집에 왔어요 · 오늘도 잘 지냈어요!";
+      } else if (isMorningTogether && h >= 6) {
+        etaRemain.textContent = "엄마가 9시에 출근해요 · 오늘도 잘 지냈어요!";
+      } else {
+        etaRemain.textContent = "오늘도 잘 지냈어요!";
+      }
       trackWrap.style.display = "none";
       togetherRow.className = "together-row show";
       etaPin.style.display = "none";
