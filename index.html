@@ -1045,13 +1045,22 @@ body.night .footer-tip {
   };
 
   var DEFAULT_TASKS = [
-    { id: "task_homework", label: "숙제 하기", time: "오후" },
+    { id: "task_homework", label: "숙제 하기", time: "매일" },
     { id: "task_medicine", label: "약 먹기", time: "식후" },
-    { id: "task_taekwondo", label: "태권도 다녀오기", time: "학원" },
-    { id: "task_dinner", label: "저녁 먹기", time: "저녁" },
     { id: "task_wash", label: "씻기·양치하기", time: "밤" },
-    { id: "task_sleep", label: "잠자리 준비", time: "21:30" }
+    { id: "task_bag", label: "내일 유치원 갈 가방 준비", time: "내일 준비" },
+    { id: "task_tidy", label: "정리정돈 하기", time: "저녁" }
   ];
+
+  // 0=일, 1=월, 2=화, 3=수, 4=목, 5=금, 6=토
+  var WEEKLY_TASKS = {
+    1: [{ id: "task_eyenoopi", label: "눈높이 다녀오기", time: "월요일" }],
+    2: [{ id: "task_taekwondo", label: "태권도 다녀오기", time: "화요일" }],
+    3: [{ id: "task_taekwondo", label: "태권도 다녀오기", time: "수요일" }],
+    4: [{ id: "task_taekwondo", label: "태권도 다녀오기", time: "목요일" }]
+  };
+
+  var lastRenderedDay = -1;
 
   var WEEKDAYS = ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"];
 
@@ -1331,6 +1340,11 @@ body.night .footer-tip {
 
     syncAutoTheme(h);
 
+    var todayDay = now.getDay();
+    if (lastRenderedDay !== -1 && lastRenderedDay !== todayDay) {
+      renderTasks();
+    }
+
     document.getElementById("nowTime").textContent = formatKoreanTime(h, m);
     document.getElementById("nowDate").textContent = (now.getMonth() + 1) + "월 " + now.getDate() + "일 " + WEEKDAYS[now.getDay()];
 
@@ -1454,9 +1468,19 @@ body.night .footer-tip {
     var listEl = document.getElementById("taskList");
     listEl.innerHTML = "";
 
+    var day = (new Date()).getDay();
+    lastRenderedDay = day;
+
     var all = [];
     var i;
-    for (i = 0; i < DEFAULT_TASKS.length; i++) {
+    // 매일 고정: 숙제 -> 약 -> (요일별 학원) -> 씻기 -> 가방 -> 정리정돈
+    all.push({ id: DEFAULT_TASKS[0].id, label: DEFAULT_TASKS[0].label, time: DEFAULT_TASKS[0].time, isCustom: false });
+    all.push({ id: DEFAULT_TASKS[1].id, label: DEFAULT_TASKS[1].label, time: DEFAULT_TASKS[1].time, isCustom: false });
+    var dayTasks = WEEKLY_TASKS[day] || [];
+    for (i = 0; i < dayTasks.length; i++) {
+      all.push({ id: dayTasks[i].id, label: dayTasks[i].label, time: dayTasks[i].time, isCustom: false });
+    }
+    for (i = 2; i < DEFAULT_TASKS.length; i++) {
       all.push({ id: DEFAULT_TASKS[i].id, label: DEFAULT_TASKS[i].label, time: DEFAULT_TASKS[i].time, isCustom: false });
     }
     for (i = 0; i < state.customTasks.length; i++) {
