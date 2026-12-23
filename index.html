@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="우리 집 보드">
-<title>우리 집 보드</title>
+<meta name="apple-mobile-web-app-title" content="우리집 보드">
+<title>우리집 보드</title>
 <style>
 /*
   iPad Air 1 (iOS 12.5.7 / Safari 12.1) dedicated real-time family board.
@@ -826,8 +826,8 @@ body.night .footer-tip {
 <div class="wrap">
   <div class="topbar">
     <div>
-      <div class="brand-small">효은 &amp; 은하네</div>
-      <h1 class="brand-title">우리 집 보드</h1>
+      <div class="brand-small">은하네</div>
+      <h1 class="brand-title">우리집 보드</h1>
     </div>
     <div class="topbar-actions">
       <div class="sync-pill" id="syncPill">
@@ -871,8 +871,15 @@ body.night .footer-tip {
         <div class="status-top">
           <div class="avatar-circle" aria-hidden="true">
             <svg width="46" height="46" viewBox="0 0 48 48">
+              <defs>
+                <clipPath id="momFaceClip">
+                  <circle cx="24" cy="24" r="21"/>
+                </clipPath>
+              </defs>
               <circle cx="24" cy="24" r="21" fill="#FFE89A"/>
-              <path d="M9 22 C10 10, 38 10, 39 22 C37 15, 31 13, 24 14 C17 13, 11 15, 9 22 Z" fill="#3B2F2F"/>
+              <g clip-path="url(#momFaceClip)">
+                <path d="M0 0 H48 V19 Q36 14 24 15.5 Q12 14 0 19 Z" fill="#3B2F2F"/>
+              </g>
               <circle cx="17" cy="25" r="2.2" fill="#23221F"/>
               <circle cx="31" cy="25" r="2.2" fill="#23221F"/>
               <circle cx="13" cy="29" r="3" fill="#FFB3B3" opacity="0.7"/>
