@@ -1069,9 +1069,12 @@ body.night .footer-tip {
     eta: "18:30",
     note: "은하야, 숙제 먼저 하고 약 꼭 챙겨 먹자!",
     updatedAt: 0,
+    dayKey: "",
     tasks: {},
     customTasks: []
   };
+
+  var hasPulledOnce = false;
 
   var pollTimer = null;
   var isSyncConfigured = (FIREBASE_DB_URL && FIREBASE_DB_URL.indexOf("http") === 0 && BOARD_KEY);
@@ -1149,6 +1152,7 @@ body.night .footer-tip {
     if (data.status && STATUS_META[data.status]) state.status = data.status;
     if (typeof data.eta === "string") state.eta = data.eta;
     if (typeof data.note === "string") state.note = data.note;
+    if (typeof data.dayKey === "string") state.dayKey = data.dayKey;
     if (data.updatedAt) state.updatedAt = data.updatedAt;
     if (data.tasks && typeof data.tasks === "object") {
       state.tasks = data.tasks;
@@ -1170,6 +1174,43 @@ body.night .footer-tip {
     }
   }
 
+  function pad2(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+
+  // 오전 6시 기준 하루 키 (오전 6시 전은 전날로 계산 -> 낮 모드 전환 시점과 동기화)
+  function getBoardDayKey(now) {
+    var d = new Date(now.getTime());
+    if (d.getHours() < 6) {
+      d.setDate(d.getDate() - 1);
+    }
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+
+  function checkMorningReset(pushIfNeeded) {
+    if (!hasPulledOnce && isSyncConfigured) return;
+    var todayKey = getBoardDayKey(new Date());
+    if (!state.dayKey) {
+      // 최초 1회: 오늘 체크를 지우지 않고 기준 날짜만 기록
+      state.dayKey = todayKey;
+      saveLocalBackup();
+      if (pushIfNeeded && isSyncConfigured) {
+        pushRootPatch({ dayKey: todayKey });
+      }
+      return;
+    }
+    if (state.dayKey !== todayKey) {
+      state.tasks = {};
+      state.dayKey = todayKey;
+      state.updatedAt = new Date().getTime();
+      saveLocalBackup();
+      renderTasks();
+      if (pushIfNeeded && isSyncConfigured) {
+        pushRootPatch({ tasks: {}, dayKey: todayKey, updatedAt: state.updatedAt });
+      }
+    }
+  }
+
   function pullFromCloud(isManual) {
     if (!isSyncConfigured) {
       setSyncBadge("local", "로컬 체험", "실시간 DB 주소(FIREBASE_DB_URL)를 채우면 엄마 폰 ↔ 아이패드가 4초마다 자동 동기화돼요.");
@@ -1180,17 +1221,21 @@ body.night .footer-tip {
         setSyncBadge("err", "연결 오류", "실시간 DB 연결에 실패했어요. 인터넷 상태나 DB 주소를 확인해 주세요.");
         return;
       }
+      hasPulledOnce = true;
       if (data) {
         applyRemoteData(data);
+        checkMorningReset(true);
         saveLocalBackup();
         updateClockAndStatus();
         renderTasks();
       } else {
         // Initialize empty DB node once with defaults
+        state.dayKey = getBoardDayKey(new Date());
         pushRootPatch({
           status: state.status,
           eta: state.eta,
           note: state.note,
+          dayKey: state.dayKey,
           updatedAt: new Date().getTime(),
           tasks: state.tasks,
           customTasks: state.customTasks
@@ -1339,6 +1384,7 @@ body.night .footer-tip {
     var s = now.getSeconds();
 
     syncAutoTheme(h);
+    checkMorningReset(true);
 
     var todayDay = now.getDay();
     if (lastRenderedDay !== -1 && lastRenderedDay !== todayDay) {
