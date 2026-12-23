@@ -464,6 +464,32 @@ body.night .note-text {
 }
 
 /* Tasks */
+.avatar-circle-kid {
+  width: 40px;
+  height: 40px;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+  border-radius: 20px;
+  background: #FFE89A;
+  border: 2px solid #23221F;
+  margin-right: 9px;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.section-title-group {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  min-width: 0;
+}
+
 .section-head {
   display: -webkit-flex;
   display: flex;
@@ -956,7 +982,21 @@ body.night .footer-tip {
     <div class="col-right">
       <div class="card">
         <div class="section-head">
-          <h2 class="section-title">은하 오늘 할 일</h2>
+          <div class="section-title-group">
+            <div class="avatar-circle-kid" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 48 48">
+                <circle cx="24" cy="24" r="21" fill="#FFE89A"/>
+                <circle cx="17" cy="24" r="3.6" fill="#23221F"/>
+                <circle cx="31" cy="24" r="3.6" fill="#23221F"/>
+                <circle cx="15.7" cy="22.7" r="1.2" fill="#FFFFFF"/>
+                <circle cx="29.7" cy="22.7" r="1.2" fill="#FFFFFF"/>
+                <circle cx="12.5" cy="29" r="3.2" fill="#FFB3B3" opacity="0.75"/>
+                <circle cx="35.5" cy="29" r="3.2" fill="#FFB3B3" opacity="0.75"/>
+                <path d="M20 30.5 Q24 34.5 28 30.5" fill="none" stroke="#23221F" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h2 class="section-title">은하 오늘 할 일</h2>
+          </div>
           <span class="done-counter" id="doneCounter">0 / 6 완료</span>
         </div>
         <div class="progress-bar-bg">
