@@ -327,6 +327,7 @@ body.night .status-badge {
 .pill-commuting { background: #E0F7E9; color: #136B3A; }
 .pill-home { background: #FFF0B3; color: #6E4E00; }
 .pill-out { background: #EFE9FF; color: #4A2B96; }
+.pill-trip { background: #E2F5F0; color: #0F6B5E; }
 
 .eta-box {
   background: #FFF7D6;
@@ -882,7 +883,7 @@ body.night .footer-tip {
           <div class="status-head">
             <div class="who-line">엄마는 지금</div>
             <div>
-              <span class="status-badge" id="statusText">회사에서 일하는 중</span>
+              <span class="status-badge" id="statusText">박물관에서 일하는 중</span>
               <span class="status-pill pill-working" id="statusPill">근무 중</span>
             </div>
           </div>
@@ -925,6 +926,7 @@ body.night .footer-tip {
             <button type="button" class="chip-btn" data-status="commuting">집에 가는 중</button>
             <button type="button" class="chip-btn" data-status="home">집에 있어요</button>
             <button type="button" class="chip-btn" data-status="out">잠깐 외출</button>
+            <button type="button" class="chip-btn" data-status="trip">출장 중</button>
           </div>
 
           <span class="edit-label">집 도착 예정 시간</span>
@@ -995,11 +997,12 @@ body.night .footer-tip {
   var POLL_MS = 4000;
 
   var STATUS_META = {
-    working: { text: "회사에서 일하는 중", pill: "근무 중", cls: "pill-working", overtime: false },
+    working: { text: "박물관에서 일하는 중", pill: "근무 중", cls: "pill-working", overtime: false },
     overtime: { text: "엄마 야근 중", pill: "조금 늦어요", cls: "pill-overtime", overtime: true },
     commuting: { text: "집에 가는 중", pill: "곧 도착", cls: "pill-commuting", overtime: false },
     home: { text: "집에 있어요", pill: "함께 있어요", cls: "pill-home", overtime: false },
-    out: { text: "잠깐 외출 중", pill: "외출 중", cls: "pill-out", overtime: false }
+    out: { text: "잠깐 외출 중", pill: "외출 중", cls: "pill-out", overtime: false },
+    trip: { text: "엄마 출장 중", pill: "1박 출장", cls: "pill-trip", overtime: false, isTrip: true }
   };
 
   var DEFAULT_TASKS = [
@@ -1296,6 +1299,22 @@ body.night .footer-tip {
       trackWrap.style.display = "none";
       etaPin.style.display = "none";
       clockLegend.textContent = "엄마가 지금 집에 있어요";
+    } else if (meta.isTrip) {
+      trackWrap.style.display = "none";
+      if (!etaParsed) {
+        etaMain.textContent = "내일 집에 와요";
+        etaRemain.textContent = "1박 출장 중이에요 · 정해지면 알려 줄게요";
+        etaPin.style.display = "none";
+        clockLegend.textContent = "엄마는 1박 출장 중이에요";
+      } else {
+        etaMain.textContent = "내일 " + formatKoreanHourMin(etaParsed.h, etaParsed.m) + "에 와요";
+        etaRemain.textContent = "1박 출장 중이에요 · 잘 지내고 있어!";
+        var tripPinAngle = ((etaParsed.h % 12) + etaParsed.m / 60) * 30;
+        etaPin.style.display = "inline";
+        etaPin.setAttribute("transform", "rotate(" + tripPinAngle + " 80 80)");
+        etaPinBg.setAttribute("fill", "#8CE0CA");
+        clockLegend.textContent = "초록 얼굴은 내일 엄마가 오는 시간(" + formatKoreanHourMin(etaParsed.h, etaParsed.m) + ")이에요";
+      }
     } else if (!etaParsed) {
       etaMain.textContent = "도착 시간 미정";
       etaRemain.textContent = "정해지면 바로 알려 줄게요";
