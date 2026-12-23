@@ -370,6 +370,83 @@ body.night .eta-remain {
   color: #E3D7B0;
 }
 
+.together-row {
+  display: none;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  margin-top: 10px;
+  padding: 10px 6px 4px;
+}
+
+.together-row.show {
+  display: -webkit-flex;
+  display: flex;
+}
+
+.together-char {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-align-items: center;
+  align-items: center;
+  margin: 0 7px;
+}
+
+.together-face {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #FFE89A;
+  border: 2px solid #23221F;
+  overflow: hidden;
+}
+
+.together-face.mom {
+  width: 48px;
+  height: 48px;
+}
+
+.together-face.kid {
+  width: 38px;
+  height: 38px;
+}
+
+.together-face.cat-wrap {
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+.together-name {
+  font-size: 12px;
+  font-weight: 800;
+  color: #5E553A;
+  margin-top: 4px;
+}
+
+body.night .together-name {
+  color: #E3D7B0;
+}
+
+.together-heart {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  margin: 0 1px 16px;
+}
+
 .track-wrap {
   position: relative;
   height: 36px;
@@ -917,6 +994,63 @@ body.night .footer-tip {
         <div class="eta-box">
           <div class="eta-main" id="etaMain">오후 6시 30분에 와요</div>
           <div class="eta-remain" id="etaRemain">시간을 계산하는 중...</div>
+          <div class="together-row" id="togetherRow" aria-label="엄마, 은하, 깡이 함께 있어요">
+            <div class="together-char">
+              <div class="together-face mom" aria-hidden="true">
+                <svg width="38" height="38" viewBox="0 0 48 48">
+                  <circle cx="24" cy="24" r="21" fill="#FFE89A"/>
+                  <circle cx="17" cy="24" r="2.2" fill="#23221F"/>
+                  <circle cx="31" cy="24" r="2.2" fill="#23221F"/>
+                  <circle cx="13" cy="28" r="3" fill="#FFB3B3" opacity="0.7"/>
+                  <circle cx="35" cy="28" r="3" fill="#FFB3B3" opacity="0.7"/>
+                  <path d="M19 30 Q24 35 29 30" fill="none" stroke="#23221F" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="together-name">엄마</span>
+            </div>
+            <div class="together-heart" aria-hidden="true">
+              <svg width="26" height="24" viewBox="0 0 28 26">
+                <path d="M14 23.5 C13.5 23.5 2.5 16.5 2.5 8.8 C2.5 4.8 5.6 2 9.3 2 C11.6 2 13.2 3.2 14 4.8 C14.8 3.2 16.4 2 18.7 2 C22.4 2 25.5 4.8 25.5 8.8 C25.5 16.5 14.5 23.5 14 23.5 Z" fill="#FF6B81" stroke="#23221F" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="together-char">
+              <div class="together-face kid" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 48 48">
+                  <circle cx="24" cy="24" r="21" fill="#FFE89A"/>
+                  <circle cx="17" cy="24" r="3.6" fill="#23221F"/>
+                  <circle cx="31" cy="24" r="3.6" fill="#23221F"/>
+                  <circle cx="15.7" cy="22.7" r="1.2" fill="#FFFFFF"/>
+                  <circle cx="29.7" cy="22.7" r="1.2" fill="#FFFFFF"/>
+                  <circle cx="12.5" cy="29" r="3.2" fill="#FFB3B3" opacity="0.75"/>
+                  <circle cx="35.5" cy="29" r="3.2" fill="#FFB3B3" opacity="0.75"/>
+                  <path d="M20 30.5 Q24 34.5 28 30.5" fill="none" stroke="#23221F" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="together-name">은하</span>
+            </div>
+            <div class="together-char">
+              <div class="together-face cat-wrap" aria-hidden="true">
+                <svg width="40" height="40" viewBox="0 0 48 48">
+                  <path d="M10 21 L12 8 L21 15 Z" fill="#F5EEE4" stroke="#23221F" stroke-width="2.3" stroke-linejoin="round"/>
+                  <path d="M38 21 L36 8 L27 15 Z" fill="#F5EEE4" stroke="#23221F" stroke-width="2.3" stroke-linejoin="round"/>
+                  <path d="M13 18 L14 12 L19 16 Z" fill="#FFB8C2"/>
+                  <path d="M35 18 L34 12 L29 16 Z" fill="#FFB8C2"/>
+                  <circle cx="24" cy="27" r="16" fill="#F5EEE4" stroke="#23221F" stroke-width="2.3"/>
+                  <circle cx="18" cy="26" r="2.4" fill="#23221F"/>
+                  <circle cx="30" cy="26" r="2.4" fill="#23221F"/>
+                  <circle cx="17.2" cy="25.1" r="0.9" fill="#FFFFFF"/>
+                  <circle cx="29.2" cy="25.1" r="0.9" fill="#FFFFFF"/>
+                  <path d="M22.2 29.8 L25.8 29.8 L24 32 Z" fill="#FF98A8"/>
+                  <path d="M20.5 33.2 Q22.5 35.4 24 33.2 Q25.5 35.4 27.5 33.2" fill="none" stroke="#23221F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                  <line x1="7" y1="27.5" x2="14" y2="28.5" stroke="#23221F" stroke-width="1.6" stroke-linecap="round"/>
+                  <line x1="7.5" y1="31.5" x2="14" y2="30.8" stroke="#23221F" stroke-width="1.6" stroke-linecap="round"/>
+                  <line x1="41" y1="27.5" x2="34" y2="28.5" stroke="#23221F" stroke-width="1.6" stroke-linecap="round"/>
+                  <line x1="40.5" y1="31.5" x2="34" y2="30.8" stroke="#23221F" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="together-name">깡이</span>
+            </div>
+          </div>
           <div class="track-wrap" id="trackWrap">
             <div class="track-line">
               <div class="track-fill" id="trackFill"></div>
@@ -1399,33 +1533,48 @@ body.night .footer-tip {
     rotateHand("secHand", s * 6);
 
     var meta = STATUS_META[state.status] || STATUS_META.working;
-    document.getElementById("statusText").textContent = meta.text;
+    var etaParsed = parseHHMM(state.eta);
+    var isArrivedAuto = false;
+    var diffMin = null;
+    if (!meta.isTrip && state.status !== "home" && etaParsed) {
+      var etaDateCheck = new Date(now.getFullYear(), now.getMonth(), now.getDate(), etaParsed.h, etaParsed.m, 0);
+      diffMin = Math.round((etaDateCheck.getTime() - now.getTime()) / 60000);
+      if (diffMin <= 0) {
+        isArrivedAuto = true;
+      }
+    }
+    var showTogether = (state.status === "home" || isArrivedAuto);
+    var displayMeta = showTogether ? STATUS_META.home : meta;
+
+    document.getElementById("statusText").textContent = displayMeta.text;
     var pill = document.getElementById("statusPill");
-    pill.textContent = meta.pill;
-    pill.className = "status-pill " + meta.cls;
+    pill.textContent = displayMeta.pill;
+    pill.className = "status-pill " + displayMeta.cls;
 
     document.getElementById("noteText").textContent = state.note || "";
 
-    var etaParsed = parseHHMM(state.eta);
     var etaMain = document.getElementById("etaMain");
     var etaRemain = document.getElementById("etaRemain");
     var trackWrap = document.getElementById("trackWrap");
+    var togetherRow = document.getElementById("togetherRow");
     var trackFill = document.getElementById("trackFill");
     var trackMom = document.getElementById("trackMom");
     var etaPin = document.getElementById("etaPin");
     var etaPinBg = document.getElementById("etaPinBg");
     var clockLegend = document.getElementById("clockLegend");
 
-    etaMain.className = "eta-main" + (meta.overtime ? " overtime-color" : "");
-    trackFill.className = "track-fill" + (meta.overtime ? " overtime-bg" : "");
+    etaMain.className = "eta-main" + (displayMeta.overtime ? " overtime-color" : "");
+    trackFill.className = "track-fill" + (displayMeta.overtime ? " overtime-bg" : "");
 
-    if (state.status === "home") {
-      etaMain.textContent = "엄마가 집에 있어요";
-      etaRemain.textContent = "오늘도 잘 지냈어요!";
+    if (showTogether) {
+      etaMain.textContent = "언제나 함께해";
+      etaRemain.textContent = isArrivedAuto ? "엄마가 집에 왔어요 · 오늘도 잘 지냈어요!" : "오늘도 잘 지냈어요!";
       trackWrap.style.display = "none";
+      togetherRow.className = "together-row show";
       etaPin.style.display = "none";
-      clockLegend.textContent = "엄마가 지금 집에 있어요";
+      clockLegend.textContent = "엄마·은하·깡이가 함께 있어요";
     } else if (meta.isTrip) {
+      togetherRow.className = "together-row";
       trackWrap.style.display = "none";
       if (!etaParsed) {
         etaMain.textContent = "내일 집에 와요";
@@ -1442,15 +1591,17 @@ body.night .footer-tip {
         clockLegend.textContent = "초록 얼굴은 내일 엄마가 오는 시간(" + formatKoreanHourMin(etaParsed.h, etaParsed.m) + ")이에요";
       }
     } else if (!etaParsed) {
+      togetherRow.className = "together-row";
       etaMain.textContent = "도착 시간 미정";
       etaRemain.textContent = "정해지면 바로 알려 줄게요";
       trackWrap.style.display = "none";
       etaPin.style.display = "none";
       clockLegend.textContent = "도착 시간이 아직 안 정해졌어요";
     } else {
+      togetherRow.className = "together-row";
       etaMain.textContent = formatKoreanHourMin(etaParsed.h, etaParsed.m) + "에 와요";
       var etaDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), etaParsed.h, etaParsed.m, 0);
-      var diffMin = Math.round((etaDate.getTime() - now.getTime()) / 60000);
+      diffMin = Math.round((etaDate.getTime() - now.getTime()) / 60000);
       var pct = 0;
 
       if (diffMin > 0) {
