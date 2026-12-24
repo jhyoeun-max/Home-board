@@ -1543,9 +1543,14 @@ body.night .footer-tip {
         isArrivedAuto = true;
       }
     }
-    var isMorningTogether = (h < 9 && !meta.isTrip && state.status !== "home" && state.status !== "out");
-    var showTogether = (state.status === "home" || isArrivedAuto || isMorningTogether);
-    var displayMeta = showTogether ? STATUS_META.home : meta;
+    var todayDayNum = now.getDay();
+    var isGrandmaWeekend = (!meta.isTrip && state.status !== "home" && ((todayDayNum === 5 && h >= 18) || todayDayNum === 6 || (todayDayNum === 0 && h < 15)));
+    var isWeekendHome = (todayDayNum === 0 && h >= 15 && !meta.isTrip && state.status !== "out");
+    var isMorningTogether = (!isGrandmaWeekend && todayDayNum >= 1 && todayDayNum <= 5 && h < 9 && !meta.isTrip && state.status !== "home" && state.status !== "out");
+    var showTogether = (!isGrandmaWeekend && (state.status === "home" || isArrivedAuto || isMorningTogether || isWeekendHome));
+    var displayMeta = isGrandmaWeekend
+      ? { text: "아빠랑 할머니 집에 있어요", pill: "할머니 댁", cls: "pill-home", overtime: false }
+      : (showTogether ? STATUS_META.home : meta);
 
     document.getElementById("statusText").textContent = displayMeta.text;
     var pill = document.getElementById("statusPill");
@@ -1567,10 +1572,25 @@ body.night .footer-tip {
     etaMain.className = "eta-main" + (displayMeta.overtime ? " overtime-color" : "");
     trackFill.className = "track-fill" + (displayMeta.overtime ? " overtime-bg" : "");
 
-    if (showTogether) {
+    if (isGrandmaWeekend) {
+      etaMain.textContent = "일요일 오후 3시에 와요";
+      if (todayDayNum === 5) {
+        etaRemain.textContent = "주말 잘 보내고 와요 · 엄마도 응원해!";
+      } else if (todayDayNum === 6) {
+        etaRemain.textContent = "할머니 집에서 신나게 놀고 와요!";
+      } else {
+        etaRemain.textContent = "오늘 오후 3시에 집에서 만나요!";
+      }
+      trackWrap.style.display = "none";
+      togetherRow.className = "together-row";
+      etaPin.style.display = "none";
+      clockLegend.textContent = "일요일 오후 3시에 다시 만나요";
+    } else if (showTogether) {
       etaMain.textContent = "언제나 함께해";
       if (isArrivedAuto) {
         etaRemain.textContent = "엄마가 집에 왔어요 · 오늘도 잘 지냈어요!";
+      } else if (isWeekendHome) {
+        etaRemain.textContent = "잘 다녀왔어요 · 오늘도 잘 지냈어요!";
       } else if (isMorningTogether && h >= 6) {
         etaRemain.textContent = "엄마가 9시에 출근해요 · 오늘도 잘 지냈어요!";
       } else {
@@ -1677,15 +1697,22 @@ body.night .footer-tip {
 
     var all = [];
     var i;
-    // 매일 고정: 숙제 -> 약 -> (요일별 학원) -> 씻기 -> 가방 -> 정리정돈
-    all.push({ id: DEFAULT_TASKS[0].id, label: DEFAULT_TASKS[0].label, time: DEFAULT_TASKS[0].time, isCustom: false });
-    all.push({ id: DEFAULT_TASKS[1].id, label: DEFAULT_TASKS[1].label, time: DEFAULT_TASKS[1].time, isCustom: false });
-    var dayTasks = WEEKLY_TASKS[day] || [];
-    for (i = 0; i < dayTasks.length; i++) {
-      all.push({ id: dayTasks[i].id, label: dayTasks[i].label, time: dayTasks[i].time, isCustom: false });
-    }
-    for (i = 2; i < DEFAULT_TASKS.length; i++) {
-      all.push({ id: DEFAULT_TASKS[i].id, label: DEFAULT_TASKS[i].label, time: DEFAULT_TASKS[i].time, isCustom: false });
+    if (day === 5 || day === 6) {
+      // 금·토요일(할머니 댁 루틴): 숙제 -> 약 -> 씻기·양치하기
+      all.push({ id: DEFAULT_TASKS[0].id, label: DEFAULT_TASKS[0].label, time: DEFAULT_TASKS[0].time, isCustom: false });
+      all.push({ id: DEFAULT_TASKS[1].id, label: DEFAULT_TASKS[1].label, time: DEFAULT_TASKS[1].time, isCustom: false });
+      all.push({ id: DEFAULT_TASKS[2].id, label: DEFAULT_TASKS[2].label, time: DEFAULT_TASKS[2].time, isCustom: false });
+    } else {
+      // 일~목요일: 숙제 -> 약 -> (요일별 학원) -> 씻기 -> 가방 -> 정리정돈
+      all.push({ id: DEFAULT_TASKS[0].id, label: DEFAULT_TASKS[0].label, time: DEFAULT_TASKS[0].time, isCustom: false });
+      all.push({ id: DEFAULT_TASKS[1].id, label: DEFAULT_TASKS[1].label, time: DEFAULT_TASKS[1].time, isCustom: false });
+      var dayTasks = WEEKLY_TASKS[day] || [];
+      for (i = 0; i < dayTasks.length; i++) {
+        all.push({ id: dayTasks[i].id, label: dayTasks[i].label, time: dayTasks[i].time, isCustom: false });
+      }
+      for (i = 2; i < DEFAULT_TASKS.length; i++) {
+        all.push({ id: DEFAULT_TASKS[i].id, label: DEFAULT_TASKS[i].label, time: DEFAULT_TASKS[i].time, isCustom: false });
+      }
     }
     for (i = 0; i < state.customTasks.length; i++) {
       var ct = state.customTasks[i];
